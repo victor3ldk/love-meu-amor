@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Para Luane — uma carta de amor de João Victor" />
+  <title>Para Luane ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       MUSIC PLAYER (floating, bottom-right)
+  ═══════════════════════════════════════════════ -->
+  <div id="music-player" class="music-player">
+    <div class="music-inner">
+      <div class="music-info">
+        <span class="music-note">♪</span>
+        <span class="music-title">Pensando Em Você</span>
+      </div>
+      <div class="music-controls">
+        <button id="btn-mute" class="btn-icon" title="Silenciar">
+          <svg id="icon-sound" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <svg id="icon-mute" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7" class="volume-slider" title="Volume" />
+        <button id="btn-play" class="btn-play" title="Reproduzir">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div id="equaliser" class="equaliser" style="display:none">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       1. INTRO — céu estrelado + título
+  ═══════════════════════════════════════════════ -->
+  <section id="intro" class="section section-intro">
+    <canvas id="starfield"></canvas>
+    <div class="intro-content fade-in-up">
+      <p class="intro-subtitle">Uma mensagem do fundo do coração</p>
+      <h1 class="intro-title">Para o amor<br /><em>da minha vida...</em></h1>
+      <p class="intro-name">Luane ❤️</p>
+      <div class="scroll-hint">
+        <span>role para baixo</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </div>
+    <div class="moon"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       2. PARTICLE TEXT
+  ═══════════════════════════════════════════════ -->
+  <section id="particle-section" class="section section-dark">
+    <canvas id="particle-canvas"></canvas>
+    <div class="particle-text-overlay">
+      <p class="particle-label">❤️ Luane, eu te amo ❤️</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       3. TIMELINE — nossa história
+  ═══════════════════════════════════════════════ -->
+  <section id="timeline" class="section section-timeline">
+    <div class="container">
+      <h2 class="section-title reveal">Nossa História</h2>
+      <p class="section-subtitle reveal">Os momentos que mudaram tudo</p>
+
+      <div class="timeline-track">
+
+        <div class="timeline-item reveal" data-side="left">
+          <div class="timeline-dot">💫</div>
+          <div class="timeline-card">
+            <div class="timeline-photo-wrap">
+              <img src="assets/images/foto1.png" alt="Nos conhecemos" class="timeline-photo" loading="lazy" />
+            </div>
+            <div class="timeline-info">
+              <span class="timeline-date">06 de Junho, 2026</span>
+              <h3 class="timeline-heading">Nos conhecemos</h3>
+              <p class="timeline-text typewriter">O universo conspirou para que nossos caminhos se cruzassem. Naquele dia, sem saber, minha vida mudou para sempre. Era o começo de algo lindo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-side="right">
+          <div class="timeline-dot">🌙</div>
+          <div class="timeline-card">
+            <div class="timeline-photo-wrap">
+              <img src="assets/images/foto2.png" alt="Começamos a ficar" class="timeline-photo" loading="lazy" />
+            </div>
+            <div class="timeline-info">
+              <span class="timeline-date">27 de Junho, 2026</span>
+              <h3 class="timeline-heading">Começamos a ficar</h3>
+              <p class="timeline-text typewriter">O coração já sabia antes da cabeça. Cada momento ao seu lado era mais especial do que o anterior, e eu não queria mais imaginar o mundo sem você.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" data-side="left">
+          <div class="timeline-dot">💋</div>
+          <div class="timeline-card">
+            <div class="timeline-photo-wrap">
+              <img src="assets/images/foto4.png" alt="Primeiro beijo" class="timeline-photo" loading="lazy" />
+            </div>
+            <div class="timeline-info">
+              <span class="timeline-date">11 de Julho, 2026</span>
+              <h3 class="timeline-heading">Nosso primeiro beijo &amp; namorando ❤️</h3>
+              <p class="timeline-text typewriter">O dia mais especial. Nosso primeiro beijo e o começo oficial do nosso amor. A partir daí, você se tornou oficialmente a pessoa mais importante da minha vida.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       4. CARTA DE AMOR
+  ═══════════════════════════════════════════════ -->
+  <section id="love-letter" class="section section-letter">
+    <div class="container">
+      <h2 class="section-title reveal">Uma Carta Para Você</h2>
+      <p class="section-subtitle reveal">Clique no envelope para abrir ❤️</p>
+
+      <div class="envelope-wrap reveal">
+        <div id="envelope" class="envelope" onclick="openEnvelope()">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="envelope-seal">❤️</span>
+          </div>
+        </div>
+        <div id="letter-content" class="letter-content" style="display:none">
+          <div class="letter-paper">
+            <p class="letter-greeting">Minha Luane,</p>
+            <p>Às vezes fico tentando encontrar as palavras certas pra te dizer o quanto você significa pra mim, mas acho que nenhuma palavra do dicionário consegue carregar tanto peso.</p>
+            <p>Você entrou na minha vida de um jeito tão natural, como se sempre tivesse sido o seu lugar. Do dia que nos conhecemos até hoje, cada conversa, cada risada, cada olhar trocado foi construindo algo que eu nunca soube que precisava tanto.</p>
+            <p>Você é a minha paz no meio do caos. O meu sorriso no final de um dia difícil. Minha pessoa favorita nesse mundo enorme.</p>
+            <p>Eu te escolho todos os dias. E vou continuar te escolhendo.</p>
+            <p>Com todo o amor que existe em mim,</p>
+            <p class="letter-signature">João Victor ❤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       5. GALERIA DE FOTOS
+  ═══════════════════════════════════════════════ -->
+  <section id="gallery" class="section section-gallery">
+    <div class="container">
+      <h2 class="section-title reveal">Nossas Memórias</h2>
+      <p class="section-subtitle reveal">Cada foto guarda um pedaço do nosso amor</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" data-delay="0">
+          <div class="gallery-card">
+            <img src="assets/images/foto1.png" alt="Nós dois" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-caption">Juntos ❤️</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-delay="1">
+          <div class="gallery-card">
+            <img src="assets/images/foto2.png" alt="Nós dois" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-caption">Minha favorita 🥰</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-delay="2">
+          <div class="gallery-card">
+            <img src="assets/images/foto3.png" alt="JV + LM" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-caption">JV + LM 💚</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-delay="3">
+          <div class="gallery-card">
+            <img src="assets/images/foto4.png" alt="Nosso beijo" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-caption">O nosso beijo 💋</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal gallery-item--wide" data-delay="4">
+          <div class="gallery-card">
+            <img src="assets/images/foto5.jpg" alt="Nós na festa" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-caption">Felizes juntos 🎉</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="" />
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       6. CONTADORES AO VIVO
+  ═══════════════════════════════════════════════ -->
+  <section id="counters" class="section section-counters">
+    <div class="container">
+      <h2 class="section-title reveal">Contando Cada Segundo</h2>
+      <p class="section-subtitle reveal">Cada instante ao seu lado é precioso</p>
+
+      <div class="counters-grid">
+
+        <div class="counter-card reveal">
+          <div class="counter-icon">💫</div>
+          <div class="counter-label">Nos conhecemos há</div>
+          <div class="counter-value" id="counter-conhecemos">–</div>
+          <div class="counter-date">desde 06/06/2026</div>
+        </div>
+
+        <div class="counter-card reveal">
+          <div class="counter-icon">🌙</div>
+          <div class="counter-label">Ficando há</div>
+          <div class="counter-value" id="counter-ficando">–</div>
+          <div class="counter-date">desde 27/06/2026</div>
+        </div>
+
+        <div class="counter-card reveal">
+          <div class="counter-icon">❤️</div>
+          <div class="counter-label">Namorando há</div>
+          <div class="counter-value" id="counter-namorando">–</div>
+          <div class="counter-date">desde 11/07/2026</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       7. ANIVERSÁRIO — countdown
+  ═══════════════════════════════════════════════ -->
+  <section id="birthday" class="section section-birthday">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="container">
+      <div class="birthday-inner reveal">
+        <div id="birthday-countdown">
+          <p class="birthday-label">🎂 Aniversário da Luane</p>
+          <p class="birthday-sub">02 de Janeiro de 2027</p>
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <span id="bd-days" class="countdown-num">–</span>
+              <span class="countdown-label">dias</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="bd-hours" class="countdown-num">–</span>
+              <span class="countdown-label">horas</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="bd-minutes" class="countdown-num">–</span>
+              <span class="countdown-label">minutos</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="bd-seconds" class="countdown-num">–</span>
+              <span class="countdown-label">segundos</span>
+            </div>
+          </div>
+          <p class="birthday-msg">Já mal posso esperar para celebrar mais um ano da pessoa mais especial da minha vida! 🎉</p>
+        </div>
+        <div id="birthday-message" style="display:none">
+          <div class="birthday-celebration">
+            <p class="birthday-big">🎂🎉</p>
+            <h2>Feliz Aniversário, Luane!</h2>
+            <p>Hoje é o dia mais especial do ano. Você merece todo amor do mundo. Feliz aniversário, meu bem! ❤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       8. MENSAGENS DO FUTURO
+  ═══════════════════════════════════════════════ -->
+  <section id="future" class="section section-future">
+    <div class="container">
+      <h2 class="section-title reveal">O Que o Futuro Guarda</h2>
+      <p class="section-subtitle reveal">Sonhos que quero viver ao seu lado</p>
+
+      <div class="future-list">
+        <div class="future-item reveal">
+          <span class="future-icon">✈️</span>
+          <p>Quero viajar com você e descobrir novos lugares juntos, criando memórias que vão durar a vida toda.</p>
+        </div>
+        <div class="future-item reveal">
+          <span class="future-icon">🌅</span>
+          <p>Quero ver o nascer do sol ao seu lado e saber que, onde quer que eu esteja, você é o meu lar.</p>
+        </div>
+        <div class="future-item reveal">
+          <span class="future-icon">🎂</span>
+          <p>Quero celebrar cada aniversário seu, cada conquista, cada pequena vitória — estando sempre do seu lado.</p>
+        </div>
+        <div class="future-item reveal">
+          <span class="future-icon">🌙</span>
+          <p>Quero acordar ao seu lado, tomar café da manhã contigo e construir uma vida cheia de amor e cumplicidade.</p>
+        </div>
+        <div class="future-item reveal">
+          <span class="future-icon">❤️</span>
+          <p>Quero te amar cada dia mais. Escolhendo você todos os dias, de agora para sempre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       9. FINAL
+  ═══════════════════════════════════════════════ -->
+  <section id="final" class="section section-final">
+    <canvas id="heart-canvas"></canvas>
+    <div class="container">
+      <div class="final-content reveal">
+        <div class="final-heart-text">❤️</div>
+        <h2 class="final-title">Eu te amo, Luane</h2>
+        <p class="final-text">Do fundo do meu coração, com cada respiração, com cada batida — eu te amo. Hoje, amanhã e sempre.</p>
+        <p class="final-signature">Com todo amor do mundo,<br /><strong>João Victor</strong> ❤️</p>
+        <div class="final-photos">
+          <img src="assets/images/foto5.jpg" alt="Nós" class="final-photo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
